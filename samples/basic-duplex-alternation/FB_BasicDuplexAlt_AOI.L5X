@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Klaw Controls free sample - Add-On Instruction FB_BasicDuplexAlt -->
+<!-- QUALIFIED-ENGINEER REVIEW REQUIRED. Free sample, simplified on purpose. Generic educational starting reference only, not engineered for any specific site, equipment or process. Review, adapt and test before use on live equipment. Not a safety system. No warranty. Example values only. MIT licensed. -->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetName="FB_BasicDuplexAlt" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2026-12-13T12:00:00.000Z" ContainsContext="true" ExportDate="Sun Dec 13 12:00:00 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="KlawControls_BasicDuplexAlt">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="FB_BasicDuplexAlt" Revision="1.0" Vendor="Klaw Controls" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2026-12-13T12:00:00.000Z" CreatedBy="Klaw Controls" EditedDate="2026-12-13T12:00:00.000Z" EditedBy="Klaw Controls" SoftwareRevision="v33.00">
+<Description>
+<![CDATA[Klaw Controls free sample | basic duplex pump alternation | Qualified-engineer review required before use.]]>
+</Description>
+<RevisionNote>
+<![CDATA[v1.0 free sample. Import, compile and test in Studio 5000 before use.]]>
+</RevisionNote>
+<AdditionalHelpText>
+<![CDATA[QUALIFIED-ENGINEER REVIEW REQUIRED. Free sample, simplified on purpose. Generic educational starting reference only, not engineered for any specific site, equipment or process. Review, adapt and test before use on live equipment. Not a safety system. No warranty. Example values only. MIT licensed.
+
+Timer presets are DINT milliseconds.]]>
+</AdditionalHelpText>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only"><Description><![CDATA[Enable Input - System Defined Parameter]]></Description></Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only"><Description><![CDATA[Enable Output - System Defined Parameter]]></Description></Parameter>
+<Parameter Name="LeadCall" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write"><Description><![CDATA[Lead demand. Latched start-to-stop by your level logic]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="LagCall" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write"><Description><![CDATA[Lag demand (high level). Latched lag-start-to-stop]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="P1_Ready" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write"><Description><![CDATA[Pump 1 HOA in Auto AND overload/VFD healthy]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="P2_Ready" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write"><Description><![CDATA[Pump 2 HOA in Auto AND overload/VFD healthy]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="P1_RunFbk" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write"><Description><![CDATA[Pump 1 running (aux contact or VFD running)]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="P2_RunFbk" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write"><Description><![CDATA[Pump 2 running]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="FaultReset" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write"><Description><![CDATA[Clears latched pump fails (rising edge)]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="Cfg_FailTime" TagType="Base" DataType="DINT" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read/Write"><Description><![CDATA[Max time commanded with no run feedback [ms]]]></Description><DefaultData Format="Decorated"><DataValue DataType="DINT" Radix="Decimal" Value="10000"/></DefaultData></Parameter>
+<Parameter Name="P1_RunCmd" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only"><Description><![CDATA[Pump 1 run command]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="P2_RunCmd" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only"><Description><![CDATA[Pump 2 run command]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="LeadPump" TagType="Base" DataType="INT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only"><Description><![CDATA[Pump acting as lead (0 = none available)]]></Description><DefaultData Format="Decorated"><DataValue DataType="INT" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="P1_Fail" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only"><Description><![CDATA[Pump 1 failed to start / failed to run (latched)]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="P2_Fail" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only"><Description><![CDATA[Pump 2 failed to start / failed to run (latched)]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+<Parameter Name="BothUnavailable" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only"><Description><![CDATA[No pump available. Wire to a critical alarm]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="Lead" DataType="INT" Radix="Decimal" ExternalAccess="None"><Description><![CDATA[Stored lead for the next call]]></Description><DefaultData Format="Decorated"><DataValue DataType="INT" Radix="Decimal" Value="1"/></DefaultData></LocalTag>
+<LocalTag Name="EffLead" DataType="INT" Radix="Decimal" ExternalAccess="None"><Description><![CDATA[Lead pump this scan]]></Description><DefaultData Format="Decorated"><DataValue DataType="INT" Radix="Decimal" Value="0"/></DefaultData></LocalTag>
+<LocalTag Name="Avail1" DataType="BOOL" Radix="Decimal" ExternalAccess="None"><Description><![CDATA[Pump 1 available]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></LocalTag>
+<LocalTag Name="Avail2" DataType="BOOL" Radix="Decimal" ExternalAccess="None"><Description><![CDATA[Pump 2 available]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></LocalTag>
+<LocalTag Name="Want1" DataType="BOOL" Radix="Decimal" ExternalAccess="None"><Description><![CDATA[Pump 1 demand]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></LocalTag>
+<LocalTag Name="Want2" DataType="BOOL" Radix="Decimal" ExternalAccess="None"><Description><![CDATA[Pump 2 demand]]></Description><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData></LocalTag>
+<LocalTag Name="tFail1" DataType="FBD_TIMER" ExternalAccess="None"><Description><![CDATA[Pump 1 fail timer]]></Description></LocalTag>
+<LocalTag Name="tFail2" DataType="FBD_TIMER" ExternalAccess="None"><Description><![CDATA[Pump 2 fail timer]]></Description></LocalTag>
+<LocalTag Name="rReset" DataType="FBD_ONESHOT" ExternalAccess="None"><Description><![CDATA[Reset edge]]></Description></LocalTag>
+<LocalTag Name="fLeadCall" DataType="FBD_ONESHOT" ExternalAccess="None"><Description><![CDATA[End of call]]></Description></LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0"><![CDATA[(* Klaw Controls free sample - AOI FB_BasicDuplexAlt. Qualified-engineer review required. Not a safety system. No warranty. *)]]></Line>
+<Line Number="1"><![CDATA[(* Ported from the IEC version: TON->TONR(FBD_TIMER), R_TRIG/F_TRIG->OSRI/OSFI(FBD_ONESHOT), TIME->DINT ms, TRUE/FALSE->1/0. *)]]></Line>
+<Line Number="2"><![CDATA[]]></Line>
+<Line Number="3"><![CDATA[fLeadCall.InputBit := LeadCall; OSFI(fLeadCall);]]></Line>
+<Line Number="4"><![CDATA[rReset.InputBit := FaultReset; OSRI(rReset);]]></Line>
+<Line Number="5"><![CDATA[]]></Line>
+<Line Number="6"><![CDATA[(* 1. Alternate on each call. When a call ends, the next lead is the pump that did NOT run this one.]]></Line>
+<Line Number="7"><![CDATA[      Never swaps mid-run. EffLead still holds last scan's result here. *)]]></Line>
+<Line Number="8"><![CDATA[IF fLeadCall.OutputBit AND (EffLead <> 0) THEN]]></Line>
+<Line Number="9"><![CDATA[    Lead := 3 - EffLead;]]></Line>
+<Line Number="10"><![CDATA[END_IF;]]></Line>
+<Line Number="11"><![CDATA[]]></Line>
+<Line Number="12"><![CDATA[(* 2. Fail-to-start / fail-to-run: pump commanded but no run feedback for Cfg_FailTime. Latched. *)]]></Line>
+<Line Number="13"><![CDATA[tFail1.PRE := Cfg_FailTime; tFail1.TimerEnable := P1_RunCmd AND NOT P1_RunFbk; TONR(tFail1);]]></Line>
+<Line Number="14"><![CDATA[tFail2.PRE := Cfg_FailTime; tFail2.TimerEnable := P2_RunCmd AND NOT P2_RunFbk; TONR(tFail2);]]></Line>
+<Line Number="15"><![CDATA[IF tFail1.DN THEN P1_Fail := 1; END_IF;]]></Line>
+<Line Number="16"><![CDATA[IF tFail2.DN THEN P2_Fail := 1; END_IF;]]></Line>
+<Line Number="17"><![CDATA[IF rReset.OutputBit THEN]]></Line>
+<Line Number="18"><![CDATA[    P1_Fail := 0;]]></Line>
+<Line Number="19"><![CDATA[    P2_Fail := 0;]]></Line>
+<Line Number="20"><![CDATA[END_IF;]]></Line>
+<Line Number="21"><![CDATA[]]></Line>
+<Line Number="22"><![CDATA[(* 3. A pump is available when it is ready (HOA in Auto, no overload) and not failed *)]]></Line>
+<Line Number="23"><![CDATA[Avail1 := P1_Ready AND NOT P1_Fail;]]></Line>
+<Line Number="24"><![CDATA[Avail2 := P2_Ready AND NOT P2_Fail;]]></Line>
+<Line Number="25"><![CDATA[]]></Line>
+<Line Number="26"><![CDATA[(* 4. Pick the lead. Use the stored lead if it is available, otherwise the other pump.]]></Line>
+<Line Number="27"><![CDATA[      This is the fail-to-run swap: a failed lead drops out and the other pump takes the call. *)]]></Line>
+<Line Number="28"><![CDATA[IF Lead = 1 THEN]]></Line>
+<Line Number="29"><![CDATA[    IF Avail1 THEN EffLead := 1;]]></Line>
+<Line Number="30"><![CDATA[    ELSIF Avail2 THEN EffLead := 2;]]></Line>
+<Line Number="31"><![CDATA[    ELSE EffLead := 0;]]></Line>
+<Line Number="32"><![CDATA[    END_IF;]]></Line>
+<Line Number="33"><![CDATA[ELSE]]></Line>
+<Line Number="34"><![CDATA[    IF Avail2 THEN EffLead := 2;]]></Line>
+<Line Number="35"><![CDATA[    ELSIF Avail1 THEN EffLead := 1;]]></Line>
+<Line Number="36"><![CDATA[    ELSE EffLead := 0;]]></Line>
+<Line Number="37"><![CDATA[    END_IF;]]></Line>
+<Line Number="38"><![CDATA[END_IF;]]></Line>
+<Line Number="39"><![CDATA[]]></Line>
+<Line Number="40"><![CDATA[(* 5. Demand. LeadCall runs the lead pump. LagCall (high level) also runs the other pump. *)]]></Line>
+<Line Number="41"><![CDATA[Want1 := 0;]]></Line>
+<Line Number="42"><![CDATA[Want2 := 0;]]></Line>
+<Line Number="43"><![CDATA[IF EffLead = 1 THEN]]></Line>
+<Line Number="44"><![CDATA[    Want1 := LeadCall OR LagCall;]]></Line>
+<Line Number="45"><![CDATA[    Want2 := LagCall;]]></Line>
+<Line Number="46"><![CDATA[ELSIF EffLead = 2 THEN]]></Line>
+<Line Number="47"><![CDATA[    Want2 := LeadCall OR LagCall;]]></Line>
+<Line Number="48"><![CDATA[    Want1 := LagCall;]]></Line>
+<Line Number="49"><![CDATA[END_IF;]]></Line>
+<Line Number="50"><![CDATA[]]></Line>
+<Line Number="51"><![CDATA[(* 6. Outputs. Any pump that is not available is never commanded. *)]]></Line>
+<Line Number="52"><![CDATA[P1_RunCmd := Want1 AND Avail1;]]></Line>
+<Line Number="53"><![CDATA[P2_RunCmd := Want2 AND Avail2;]]></Line>
+<Line Number="54"><![CDATA[LeadPump := EffLead;]]></Line>
+<Line Number="55"><![CDATA[BothUnavailable := NOT Avail1 AND NOT Avail2;]]></Line>
+</STContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>
